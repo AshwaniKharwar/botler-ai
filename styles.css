@@ -1,0 +1,298 @@
+@layer base, layout, components;
+
+@layer base {
+  :root {
+    --bg-light: #f8fafc;
+    --bg-dark: #0b1120;
+    --surface-light: #ffffff;
+    --surface-dark: #111827;
+    --surface-subtle-light: #eef2ff;
+    --surface-subtle-dark: #1e293b;
+    --text-light: #0f172a;
+    --text-dark: #f1f5f9;
+    --muted-light: #475569;
+    --muted-dark: #94a3b8;
+    --border-light: #e2e8f0;
+    --border-dark: #1f2937;
+    --accent-light: #16a34a;
+    --accent-dark: #4ade80;
+    --accent-ink-light: #ffffff;
+    --accent-ink-dark: #052e16;
+
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --surface-subtle: var(--surface-subtle-light);
+    --text: var(--text-light);
+    --muted: var(--muted-light);
+    --border: var(--border-light);
+    --accent: var(--accent-light);
+    --accent-ink: var(--accent-ink-light);
+
+    @media (prefers-color-scheme: dark) {
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-subtle: var(--surface-subtle-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --border: var(--border-dark);
+      --accent: var(--accent-dark);
+      --accent-ink: var(--accent-ink-dark);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      --bg: light-dark(var(--bg-light), var(--bg-dark));
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+      --text: light-dark(var(--text-light), var(--text-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+      --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    }
+
+    color-scheme: light dark;
+    accent-color: var(--accent);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    line-height: 1.25;
+    margin-block-start: 0;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer layout {
+  .container {
+    max-inline-size: 62rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .site-header {
+    border-block-end: 1px solid var(--border);
+    background-color: var(--surface);
+  }
+
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main {
+    padding-block: 2.5rem 4rem;
+  }
+
+  section + section {
+    margin-block-start: 3rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .site-footer {
+    border-block-start: 1px solid var(--border);
+    background-color: var(--surface);
+    padding-block: 2rem;
+    color: var(--muted);
+    font-size: 0.925rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+@layer components {
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 0.5rem;
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 800;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .nav-links a:hover,
+  .nav-links a[aria-current="page"] {
+    color: var(--text);
+  }
+
+  .hero {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    padding-block: 0.25rem;
+    padding-inline: 0.75rem;
+    border-radius: 999px;
+    background-color: var(--surface-subtle);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-block-end: 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    margin-block-end: 0.75rem;
+  }
+
+  .lead {
+    color: var(--muted);
+    font-size: 1.125rem;
+    max-inline-size: 44rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 0.7rem;
+    padding-inline: 1.2rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background-color: var(--surface);
+  }
+
+  .btn.primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    padding: 1.25rem;
+  }
+
+  .card h3 {
+    font-size: 1.05rem;
+    margin-block-end: 0.4rem;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  details.faq-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+  }
+
+  details.faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  details.faq-item p {
+    margin-block: 0.75rem 0;
+    color: var(--muted);
+  }
+
+  .prose {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .prose h2 {
+    margin-block-start: 1.75rem;
+    font-size: 1.25rem;
+  }
+
+  .prose ul {
+    padding-inline-start: 1.25rem;
+  }
+
+  .prose li:not(:last-child) {
+    margin-block-end: 0.4rem;
+  }
+
+  .meta-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}
